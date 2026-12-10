@@ -1,0 +1,12 @@
+# WorkBuddy internal working data (not part of the project deliverable)
+.workbuddy/
+
+# OS / editor generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Python cache
+__pycache__/
+*.py[cod]

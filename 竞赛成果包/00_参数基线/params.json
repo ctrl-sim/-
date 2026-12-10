@@ -1,0 +1,63 @@
+{
+  "_source_note": "唯一事实源。所有仿真/建模/PCB/报告数字必须引用本文件。来源标注: manual=产品说明书原文摘录, derived=由原文推算, proposed=本项目协同控制设计值(非说明书原文), reserved=设计预留未实现",
+  "project": {
+    "name": "复杂工况下高速公路光储协调智能安全照明调控系统",
+    "short_name": "智眸澄光",
+    "competition": "2027年挑战杯 · 科技发明类 · 学院重点培育项目"
+  },
+  "optics": {
+    "main_beam_angle_deg": [20, 40],
+    "aux_beam_angle_deg": 60,
+    "main_lamp_install_tilt_deg": 40,
+    "main_lamp_luminous_flux_lm": 1800,
+    "main_lamp_cct_K": 2700,
+    "yellow_wavelength_nm": 590,
+    "flux_gain_vs_sodium_pct": 25,
+    "glare_reduction_pct": 40,
+    "fog_visibility_traditional_m": 80,
+    "color_discrimination_loss_pct": [12, 18],
+    "pm25_trigger_ug_m3": 150,
+    "source": "manual"
+  },
+  "electronics": {
+    "mcu": "STM32",
+    "sensors": ["高精度光照传感器", "PM2.5激光传感器"],
+    "led_drivers": 2,
+    "driver_type": "独立恒流驱动+调光模块",
+    "switching": "继电器切换",
+    "power_input": "宽压输入",
+    "protection": ["过压", "过流", "防雷"],
+    "communication": "双模通信",
+    "source": "manual"
+  },
+  "coordination_control": {
+    "_note": "用户竞赛需求描述的感知-决策链路; 毫米波雷达为侧向车流感知前端",
+    "radar": {
+      "type": "侧向毫米波雷达",
+      "measured": ["车流量", "车速", "车辆占用状态"],
+      "status": "proposed"
+    },
+    "grading": [
+      {"level": 0, "condition": "车道无车持续超时", "action": "降功率节能模式", "main_power_pct": 20, "aux_power_pct": 0},
+      {"level": 1, "condition": "车流稀疏", "action": "标准照度低位照明", "main_power_pct": 60, "aux_power_pct": 0},
+      {"level": 2, "condition": "车流量较大", "action": "高功率标准照度", "main_power_pct": 100, "aux_power_pct": 0},
+      {"level": 3, "condition": "PM2.5>=150 或 气象雾信号", "action": "雾天诱导模式:增强590nm黄光+60度辅灯补盲", "main_power_pct": 85, "aux_power_pct": 100}
+    ],
+    "timeout_no_vehicle_s": 300,
+    "source": "proposed"
+  },
+  "energy": {
+    "traditional_waste_pct": 30,
+    "source": "manual"
+  },
+  "patent": {
+    "status": "发明专利申请初步审查合格",
+    "source": "ZL26114146 发明专利申请初步审查合格通知书.pdf"
+  },
+  "team_roles": ["总负责人", "结构设计与编程", "光学设计", "电路设计", "运营与对接"],
+  "gaps": [
+    "说明书未给出具体功率(W)、电压(V)、电流(A)数值——仿真中功率以百分比表示,不虚构绝对瓦数",
+    "说明书未给出雷达型号与工作频率——雷达仅作为系统级感知前端标注,不虚构器件参数",
+    "说明书未给出具体PR/通信协议——双模通信仅标注为设计预留"
+  ]
+}

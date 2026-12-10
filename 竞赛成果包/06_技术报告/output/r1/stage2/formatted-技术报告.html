@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>智眸澄光自适应照明系统——工程设计与仿真验证报告</title>
+<style>
+:root{
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-head: "SimHei", "黑体", sans-serif;
+  --fs-body: 12pt;
+  --fs-10: 10pt;
+  --fs-11: 11pt;
+  --fs-13: 13pt;
+  --fs-15: 15pt;
+  --fs-17: 17pt;
+  --fs-20: 20pt;
+  --fs-30: 30pt;
+  --color-text: #1a1a1a;
+  --color-primary: #12324f;
+  --color-accent: #2c6a8f;
+  --color-muted: #555555;
+  --color-line: #9fb3c2;
+  --color-thbg: #e8eff4;
+  --color-abbg: #f2f7fa;
+  --color-gapbg: #fff8ef;
+  --color-gapline: #d99b3c;
+}
+@page { size: A4; margin: 2.3cm 2.2cm 2.2cm 2.6cm;
+  @bottom-center { content: counter(page); font-family: var(--ff-body); font-size: var(--fs-10); color: var(--color-muted); }
+  @top-center { content: "智眸澄光 · 工程设计与仿真验证报告"; font-family: var(--ff-body); font-size: var(--fs-10); color: var(--color-muted); }
+}
+@page cover { margin: 0; @top-center { content: ""; } @bottom-center { content: ""; } }
+section[role="cover"] { page: cover; }
+body { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); line-height: 1.75; }
+h1 { font-family: var(--ff-head); font-size: var(--fs-20); text-align: center; margin: 18pt 0 14pt; color: var(--color-primary); }
+h2 { font-family: var(--ff-head); font-size: var(--fs-15); margin: 18pt 0 8pt; color: var(--color-primary); border-bottom: 1px solid var(--color-line); padding-bottom: 4pt; }
+h3 { font-family: var(--ff-head); font-size: var(--fs-13); margin: 12pt 0 6pt; color: var(--color-accent); }
+p { text-indent: 2em; margin: 6pt 0; font-size: var(--fs-body); }
+table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: var(--fs-10); }
+caption { font-family: var(--ff-head); font-size: var(--fs-11); text-align: center; margin-bottom: 5pt; }
+th, td { border: 1px solid var(--color-line); padding: 5pt 7pt; text-align: left; }
+th { background: var(--color-thbg); font-family: var(--ff-head); }
+img { display: block; margin: 10pt auto; max-width: 100%; }
+p.figcap { text-indent: 0; text-align: center; font-size: var(--fs-10); color: var(--color-muted); margin-top: 2pt; }
+.cover-title { font-family: var(--ff-head); font-size: var(--fs-30); text-align: center; color: var(--color-primary); margin-top: 120pt; letter-spacing: 3pt; }
+.cover-sub { font-family: var(--ff-head); font-size: var(--fs-17); text-align: center; color: var(--color-accent); margin-top: 18pt; }
+.cover-info { text-indent: 0; text-align: center; font-size: var(--fs-13); margin-top: 100pt; color: var(--color-text); line-height: 2.2; }
+.abs { background: var(--color-abbg); border-left: 3pt solid var(--color-accent); padding: 10pt 12pt; margin: 10pt 0; }
+.gap { background: var(--color-gapbg); border-left: 3pt solid var(--color-gapline); padding: 8pt 12pt; }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <div class="cover-title">智眸澄光</div>
+  <div class="cover-sub">自适应照明系统 · 工程设计与仿真验证报告</div>
+  <div class="cover-info">
+    复杂工况下高速公路光储协调智能安全照明调控系统<br>
+    2027 年"挑战杯"学院重点培育项目 · 科技发明类<br>
+    工程成果包：光学仿真 / 协同控制 / 三维建模 / PCB 设计<br>
+    报告日期：2026 年 12 月
+  </div>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1>工程设计与仿真验证报告</h1>
+<div class="abs">
+<p><b>摘要。</b>本报告面向"复杂工况下高速公路光储协调智能安全照明调控系统"竞赛申报，基于产品说明书、实物演示视频、安装示意图、发明专利申请初步审查合格通知书等现有资料，完成四项工程化工作：光学系统仿真、车流—气象—照明协同控制仿真、灯具参数化三维建模、区域控制单元 PCB 工程。所有工作由统一参数基线驱动，确保四个成果之间数值不漂移。</p>
+<p>核心仿真结论：雾天补盲模式使货车阴影区平均照度由 0.31 lx 提升至 5.85 lx；590nm 黄光在 80m 处透过率为 450nm 蓝光的 4.5 倍；分级调光相对传统定时照明实现 45.8% 日均节能率；眩光值 GR 由 38 降至 22.8。</p>
+</div>
+
+<h2>1 项目背景与设计依据</h2>
+<p>本章从现有资料归纳系统要解决的工程问题，并给出贯穿全部成果的参数基线，作为仿真、建模与电路设计的共同输入。</p>
+<h3>1.1 现存问题</h3>
+<p>产品说明书指出三类弊端：环境适配性不足——单一白光在雾霾天气有效视距不足 80 米，纯黄光色彩辨识度下降 12%–18%；固定光束角导致眩光值 GR 达 35–40，缩小光束角又引发阴影区亮度低于 1.0 cd/m² 的盲区；硬件与场景错配，无法动态调节光色、光束角及功率；定时控制引发 30% 以上电能浪费。</p>
+<h3>1.2 设计目标与参数基线</h3>
+<p>系统以"感知—决策—执行"为架构主线。感知端由侧向毫米波雷达采集车流量、车速及车辆占用状态，结合 PM2.5 激光传感器与环境光照传感器；决策端为 STM32 主控运行分级调光算法；执行端为双光源模组（2700K 暖白光 1800lm + 590nm 黄色波段）与 60° 广角辅助灯，配合阶梯型非对称棱镜阵列实现 20°–40° 偏光投射。</p>
+<table>
+<caption>表 1 统一参数基线</caption>
+<thead><tr><th>参数</th><th>数值</th><th>来源</th></tr></thead>
+<tbody>
+<tr><td>主灯光束角</td><td>20°–40°</td><td>说明书</td></tr>
+<tr><td>辅灯光束角</td><td>60°</td><td>说明书</td></tr>
+<tr><td>灯具安装倾角</td><td>约 40°</td><td>安装示意图</td></tr>
+<tr><td>主灯光通量</td><td>1800 lm</td><td>说明书</td></tr>
+<tr><td>暖白光色温</td><td>2700 K</td><td>说明书</td></tr>
+<tr><td>黄光波段</td><td>590 nm</td><td>说明书</td></tr>
+<tr><td>PM2.5 触发阈值</td><td>150 μg/m³</td><td>说明书</td></tr>
+<tr><td>雷达感知量</td><td>车流量/车速/占用率</td><td>竞赛需求</td></tr>
+<tr><td>无车降功率延时</td><td>300 s</td><td>本设计设定</td></tr>
+<tr><td>主灯/辅灯安装高度</td><td>1.2 m / 6.0 m</td><td>本设计设定</td></tr>
+</tbody>
+</table>
+<p class="figcap">图 1 安装示意图：灯具沿护栏低位数列布置，与路面约成 40° 夹角。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/安装示意图.jpg" alt="安装示意图">
+
+<h2>2 光学系统设计与仿真</h2>
+<p>本章用简化光线追迹模型把说明书中的光学主张转化为可核对的定量结果，重点验证偏光防眩、双光谱透雾与辅灯补盲三项功能。</p>
+<h3>2.1 模型与方法</h3>
+<p>采用非对称配光简化光线追迹模型。光强角分布按余弦幂律 I(α)=I₀·cos^p(α) 建模，横向半角与沿路半角分别取值，表征偏光灯具沿路拉长、横向收窄的特性。灯具沿路按 4m（主灯）/8m（辅灯）间距阵列，计算路面网格照度并叠加。主灯护栏低位安装负责偏光投射防眩，辅灯灯杆高位安装负责越过车顶的广角补盲。照度按道路照明典型量级归一化，用于相对比较，不代表实测绝对值。</p>
+<h3>2.2 偏光投射与广角补盲</h3>
+<p>偏光主灯在路面形成沿路连续的椭圆光带，光斑中心相对灯具正下方发生横向偏移，与说明书描述一致。该偏移把光能投向车道内侧而非灯具正下方，是降低眩光、提升路面利用率的关键。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/01_光学仿真/figures/fig1_偏光主灯照度云图.png" alt="偏光主灯照度云图">
+<p class="figcap">图 2 偏光主灯路面照度分布。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/01_光学仿真/figures/fig3_双灯叠加照度云图.png" alt="双灯叠加照度">
+<p class="figcap">图 3 雾天诱导模式双灯叠加照度：路面平均照度由 1.12 lx 提升至 3.16 lx（归一化量纲）。</p>
+<h3>2.3 双光谱与雾天穿透</h3>
+<p>基于 Beer–Lambert 定律与波长相关散射系数 β(λ)=β₅₅₀·(λ/550)^(-1.3)，β₅₅₀=3.912/80。在 80m 能见度下，450nm 蓝光透过率约 0.62%，590nm 黄光约 2.81%，黄光为蓝光的 4.5 倍，构成雨雾天自动开启黄光模式的物理依据。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/01_光学仿真/figures/fig6_雾天穿透率对比.png" alt="雾天穿透率对比">
+<p class="figcap">图 4 雾霾穿透率对比（450 / 550 / 590nm）。</p>
+<h3>2.4 眩光抑制与阴影补盲</h3>
+<p>偏光控光使眩光值 GR 由传统全散射灯具的 38 降至 22.8，降低 40%。货车遮挡仿真中，阴影区主灯照度衰减 92%，开启高位辅灯后该区平均照度由 0.31 lx 提升至 5.85 lx，有效化解说明书指出的阴影区低照度追尾风险。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/01_光学仿真/figures/fig8_阴影区补盲剖面.png" alt="阴影区补盲剖面">
+<p class="figcap">图 5 大货车阴影区补盲剖面（红区为遮挡区）。</p>
+
+<h2>3 协同自适应控制</h2>
+<p>本章把车流—气象—照明协同需求实现为可运行的状态机，并用 24 小时工况量化其节能收益。</p>
+<h3>3.1 分级调光状态机</h3>
+<p>控制逻辑设四级模式：L0 节能（无车持续 300s 超时，主灯 20%）、L1 标准（车流稀疏，主灯 60%）、L2 高功率（车流较大，主灯 100%）、L3 雾天诱导（PM2.5≥150 或雾信号，主灯 85% + 辅灯 100%）。雾天模式优先级最高，自然光充足时灯具关闭。</p>
+<h3>3.2 24小时工况仿真</h3>
+<p>以双峰通勤曲线构造 24h 车流量、平均车速与车道占用率输入，叠加清晨雾团与傍晚扬尘两个 PM2.5 事件。仿真显示系统在晨雾时段自动切入 L3 雾天诱导，晚高峰切入 L2 高功率，深夜回落 L0 节能。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/02_协同控制仿真/figures/fig3_模式切换时序.png" alt="模式切换时序">
+<p class="figcap">图 6 分级调光状态机 24h 模式切换时序。</p>
+<h3>3.3 能耗对比</h3>
+<p>24h 累计归一化能耗由传统定时照明的 13.0 降至本系统的 7.05，日均节能率 45.8%，与说明书定时控制引发浪费的判断方向一致。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/02_协同控制仿真/figures/fig5_能耗对比.png" alt="能耗对比">
+<p class="figcap">图 7 日均能耗对比。</p>
+
+<h2>4 硬件与结构工程</h2>
+<p>本章把方案从概念推进到可检视、可编辑的工程文件，输出可被三维软件打开的 STL 装配体与可被 EDA 打开的 KiCad 板文件。</p>
+<h3>4.1 灯具三维建模</h3>
+<p>依据说明书双光源模组独立封装、阶梯型非对称棱镜、优化散热与防水结构等描述，参数化重建灯具三维模型，含 8 个功能部件：主壳体、前端出光腔、散热鳍片阵列、阶梯棱镜阵列、2700K LED 阵列、590nm LED 阵列、60° 广角辅灯透镜、护栏安装支架。输出 9 个 STL 文件（8 部件 + 1 总装），可导入 SolidWorks 查看与编辑。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/03_灯具3D建模/figures/lamp_1_装配等轴测.png" alt="灯具装配">
+<p class="figcap">图 8 灯具装配等轴测视图。</p>
+<h3>4.2 区域控制单元 PCB</h3>
+<p>设计 STM32 主控板 KiCad 工程，尺寸 100mm×70mm，含 16 个器件、18 组网络：宽压输入与 TVS 防雷、LM2596 降压、BH1750 光照传感器、PM2.5 激光传感器接口、双路 PT4115 恒流驱动、继电器切换、ESP32 双模通信、晶振/复位/去耦等。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/04_PCB主控板/figures/pcb_1_顶层布局.png" alt="PCB顶层布局">
+<p class="figcap">图 9 区域控制单元顶层布局与铜箔走线。</p>
+<img src="E:/复杂工况下高速公路光储协调智能安全照明调控系统/竞赛成果包/04_PCB主控板/figures/pcb_3_系统框图和数据流.png" alt="系统框图">
+<p class="figcap">图 10 区域控制单元硬件架构与数据闭环。</p>
+
+<h2>5 工程缺口与如实声明</h2>
+<p>以下事项为现有资料未提供或本工程尚未完成的部分，不作推测性描述，供评审时如实核对。</p>
+<div class="gap">
+<p>灯具绝对功率（W）、电压（V）、电流（A）在现有资料中未给出，仿真中以归一化功率表示，未虚构绝对瓦数。</p>
+<p>侧向毫米波雷达的型号与工作频率未在资料中指定，仅作系统级感知前端，未虚构器件参数。</p>
+<p>PCB 为拓扑级工程文件，走线为网络拓扑示意，未做生产级 DRC、等长布线与电源完整性验证，不可直接投产。</p>
+<p>3D 模型为依据说明书结构描述的参数化重建，非实物扫描或原厂 CAD，尺寸为设计值。</p>
+<p>光学与能耗仿真采用简化模型，结论用于方案对比与趋势验证，实机性能需台架与道路试验标定。</p>
+</div>
+
+<h2>6 结论</h2>
+<p>本项目在现有专利受理与实物样机基础上，补齐四项可复现的工程成果：光学仿真证明偏光控光与双光谱在防眩、透雾、补盲三个维度的定量优势；协同控制仿真证明分级调光相对定时照明可释放 45.8% 节能空间；三维模型与 PCB 工程将结构设计从概念推进到可检视、可编辑的工程文件。四个成果由统一参数基线驱动，形成感知—决策—执行—验证的完整闭环，体现了从方案设计到工程验证的系统性工作量。</p>
+</section>
+</body>
+</html>
